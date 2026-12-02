@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171923">
+  <meta
+    name="description"
+    content="An interactive experience about requests, attention, and setting boundaries."
+  >
+  <title>The Room Keeps Asking</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="experience" id="experience" data-scene="quiet">
+    <div class="room-atmosphere" aria-hidden="true">
+      <div class="room-light"></div>
+      <div class="room-shadow"></div>
+    </div>
+
+    <header class="topline">
+      <p class="project-name">THE ROOM KEEPS ASKING</p>
+      <p class="scene-count" id="scene-count" aria-live="polite">01 / 05</p>
+    </header>
+
+    <section class="story" aria-live="polite" aria-atomic="true">
+      <section class="scene scene--active" id="scene-quiet" data-scene="quiet">
+        <p class="scene-label">A MOMENT OF QUIET</p>
+        <h1>You have a moment.</h1>
+        <p class="scene-copy">
+          The room is still. Nothing is asking for your attention yet.
+        </p>
+        <button class="text-action" id="begin-button" type="button">
+          Enter the room
+        </button>
+      </section>
+
+      <section class="scene" id="scene-first-request" data-scene="first-request" hidden>
+        <p class="scene-label">THE FIRST REQUEST</p>
+        <h2>Someone needs an answer.</h2>
+        <p class="scene-copy">
+          You can open the message or leave it waiting. The room will respond.
+        </p>
+        <div class="choice-actions">
+          <button class="text-action" type="button" data-choice="open">
+            Open it
+          </button>
+          <button class="text-action" type="button" data-choice="wait">
+            Let it wait
+          </button>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-pileup" data-scene="pileup" hidden>
+        <p class="scene-label">MORE REQUESTS ARRIVE</p>
+        <h2>Every answer makes room for another ask.</h2>
+        <p class="scene-copy">
+          Select a request to see what it wants.
+        </p>
+        <button class="text-action" id="boundary-button" type="button">
+          Decide what can wait
+        </button>
+      </section>
+
+      <section class="scene" id="scene-boundary" data-scene="boundary" hidden>
+        <p class="scene-label">SETTING A BOUNDARY</p>
+        <h2>Make room for what matters now.</h2>
+        <p class="scene-copy">
+          Drag a request into a space, or select it and choose where it belongs.
+        </p>
+        <p class="interaction-status" id="interaction-status" aria-live="polite">
+          No requests sorted yet.
+        </p>
+      </section>
+
+      <section class="scene" id="scene-after" data-scene="after" hidden>
+        <p class="scene-label">AFTER THE QUIET</p>
+        <h2>The room is quieter. The requests still exist.</h2>
+        <p class="scene-copy" id="ending-copy">
+          Setting a boundary changes what gets your attention.
+        </p>
+        <button class="text-action" id="restart-button" type="button">
+          Begin again
+        </button>
+      </section>
+    </section>
+
+    <section class="request-space" id="request-space" aria-label="Requests">
+      <article
+        class="request"
+        id="request-1"
+        data-request="reply"
+        draggable="true"
+        hidden
+      >
+        <p class="request-kind">MESSAGE</p>
+        <h3>Can you reply before class?</h3>
+        <button
+          class="request-open"
+          type="button"
+          aria-label="Reveal the request to reply before class"
+        >
+          Open request
+        </button>
+      </article>
+
+      <article
+        class="request"
+        id="request-2"
+        data-request="call"
+        draggable="true"
+        hidden
+      >
+        <p class="request-kind">CALL</p>
+        <h3>Are you free for a quick call?</h3>
+        <button
+          class="request-open"
+          type="button"
+          aria-label="Reveal the request for a quick call"
+        >
+          Open request
+        </button>
+      </article>
+
+      <article
+        class="request"
+        id="request-3"
+        data-request="reminder"
+        draggable="true"
+        hidden
+      >
+        <p class="request-kind">REMINDER</p>
+        <h3>You still have something unfinished.</h3>
+        <button
+          class="request-open"
+          type="button"
+          aria-label="Reveal the unfinished reminder"
+        >
+          Open request
+        </button>
+      </article>
+
+      <article
+        class="request"
+        id="request-4"
+        data-request="invite"
+        draggable="true"
+        hidden
+      >
+        <p class="request-kind">INVITATION</p>
+        <h3>Everyone is waiting for your answer.</h3>
+        <button
+          class="request-open"
+          type="button"
+          aria-label="Reveal the invitation"
+        >
+          Open request
+        </button>
+      </article>
+    </section>
+
+    <section
+      class="boundary-spaces"
+      id="boundary-spaces"
+      aria-label="Choose what happens to a request"
+      hidden
+    >
+      <button class="boundary-space" type="button" data-bucket="now">
+        <span class="boundary-name">NOW</span>
+        <span class="boundary-description">I will give this attention</span>
+      </button>
+
+      <button class="boundary-space" type="button" data-bucket="later">
+        <span class="boundary-name">LATER</span>
+        <span class="boundary-description">This can wait</span>
+      </button>
+
+      <button class="boundary-space" type="button" data-bucket="leave">
+        <span class="boundary-name">LEAVE</span>
+        <span class="boundary-description">I do not need to carry this</span>
+      </button>
+    </section>
+
+    <div class="quiet-control" id="quiet-control" hidden>
+      <button
+        class="hold-button"
+        id="hold-button"
+        type="button"
+        aria-label="Press and hold to make a quiet space"
+      >
+        Press and hold to make a quiet space
+      </button>
+      <p class="hold-status" id="hold-status" aria-live="polite"></p>
+    </div>
+
+    <footer class="room-footer">
+      <p class="room-note" id="room-note" aria-live="polite">
+        The room is quiet.
+      </p>
+      <p class="keyboard-hint">You can use the keyboard to make choices.</p>
+    </footer>
+
+    <dialog class="request-detail" id="request-detail">
+      <button
+        class="dialog-close"
+        id="dialog-close"
+        type="button"
+        aria-label="Close request"
+      >
+        Close
+      </button>
+      <p class="request-kind" id="detail-kind"></p>
+      <h2 id="detail-title"></h2>
+      <p id="detail-copy"></p>
+    </dialog>
+  </main>
+</body>
+</html>
